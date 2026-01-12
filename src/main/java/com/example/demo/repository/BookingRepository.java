@@ -10,4 +10,11 @@ import java.util.Optional;
 public interface BookingRepository extends JpaRepository<Booking, Long> {
     Optional<Booking> findBySchedule(Schedule schedule);
     Optional<Booking> findByScheduleAndStatus(Schedule schedule, BookingStatus status);
+
+
+    List<Booking> findByStudentId(Long studentId);
+    List<Booking> findByScheduleId(Long scheduleId);
+
+    boolean existsByScheduleIdAndStatus(Long scheduleId, String status);
+    Optional<Booking> findByScheduleIdAndStudentId(Long scheduleId, Long studentId);
 }

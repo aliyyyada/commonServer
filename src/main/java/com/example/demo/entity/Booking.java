@@ -19,7 +19,7 @@ public class Booking {
     @Column(name="booking_id")
     private Long id;
 
-    @OneToOne(optional = false, fetch = FetchType.LAZY)
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name="schedule_id", nullable=false)
     private Schedule schedule;
 

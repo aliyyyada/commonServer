@@ -6,22 +6,22 @@ import lombok.*;
 
 @Entity
 @Table(name = "users")
-@Getter
-@Setter
+@Getter @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
 public class User {
+
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name="first_name", nullable = false, length = 150)
+    @Column(name="first_name", nullable=false, length=150)
     private String firstName;
 
-    @Column(name="last_name", nullable = false, length = 150)
+    @Column(name="last_name", nullable=false, length=150)
     private String lastName;
 
-    @Column(name="patronymic", length = 150)
+    @Column(name="patronymic", length=150)
     private String patronymic;
 
     @JsonIgnore
@@ -33,14 +33,18 @@ public class User {
 
     @Enumerated(EnumType.STRING)
     @Column(name="role", nullable=false, length=20)
-    private Role role;// 'admin','student','instructor','user'
-
+    private Role role;
 
     @Column(name="is_active", nullable=false)
     private Boolean isActive = true;
 
+    @Column(name="email")
+    private String email;
+
+    @Column(name="avatar_url", length=500)
+    private String avatarUrl;
+
     public void setActive(boolean active){
         this.isActive = active;
     }
-
 }

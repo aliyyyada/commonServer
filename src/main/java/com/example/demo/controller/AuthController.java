@@ -5,6 +5,7 @@ import com.example.demo.dto.LoginRequest;
 import com.example.demo.dto.RegisterRequest;
 import com.example.demo.service.AuthService;
 import com.example.demo.service.RegisterService;
+import com.example.demo.service.TokenService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,6 +17,7 @@ import java.util.Map;
 public class AuthController {
 
     private final AuthService authService;
+    private final TokenService tokenService;
 
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody RegisterRequest req){
@@ -36,9 +38,10 @@ public class AuthController {
     }
 
     @PostMapping("/logout")
-    public ResponseEntity<?> logout(@RequestHeader(value = "X-Auth-Token", required = false) String token) {
-        authService.logout(token);
+    public ResponseEntity<?> logout(@RequestHeader(value="Authorization", required=false) String authorization) {
+        tokenService.logoutBearer(authorization);
         return ResponseEntity.ok().build();
     }
+
 
 }
